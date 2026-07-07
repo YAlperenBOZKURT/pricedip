@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PriceDip</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📉</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-row">
+    <h1>📉 PriceDip</h1>
+    <button id="lang-toggle" class="lang-toggle" title=""></button>
+  </div>
+  <p class="tagline" data-i18n="tagline"></p>
+</header>
+
+<main>
+  <section class="card add-card">
+    <form id="add-form" autocomplete="off">
+      <label class="field grow">
+        <span><span data-i18n="productUrl"></span></span>
+        <input type="url" id="add-url" placeholder="https://shop.example.com/product/123" required>
+      </label>
+      <label class="field">
+        <span><span data-i18n="targetPrice"></span> <em data-i18n="optional"></em></span>
+        <input type="number" id="add-target" min="0.01" step="0.01" placeholder="79.90">
+      </label>
+      <button type="submit" class="primary" data-i18n="track"></button>
+    </form>
+    <p id="add-message" class="form-message" role="status"></p>
+  </section>
+
+  <section id="product-list" aria-live="polite"></section>
+</main>
+
+<dialog id="hint-dialog">
+  <form method="dialog" id="hint-form">
+    <h2 data-i18n="hintTitle"></h2>
+    <p class="dialog-help" data-i18n="hintHelp"></p>
+    <label class="field">
+      <span data-i18n="cssSelector"></span>
+      <input type="text" id="hint-selector" placeholder=".prc-dsc" required>
+    </label>
+    <label class="field">
+      <span><span data-i18n="priceRegex"></span> <em data-i18n="regexHint"></em></span>
+      <input type="text" id="hint-regex" placeholder="Now only ([\d.,]+)">
+    </label>
+    <p id="hint-message" class="form-message" role="status"></p>
+    <div class="dialog-actions">
+      <button type="button" id="hint-cancel" data-i18n="cancel"></button>
+      <button type="button" class="primary" id="hint-verify" data-i18n="verifySave"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="target-dialog">
+  <form method="dialog" id="target-form">
+    <h2 data-i18n="targetTitle"></h2>
+    <p class="dialog-help" data-i18n="targetHelp"></p>
+    <label class="field">
+      <span data-i18n="targetPrice"></span>
+      <input type="number" id="target-input" min="0.01" step="0.01" placeholder="79.90">
+    </label>
+    <p id="target-message" class="form-message" role="status"></p>
+    <div class="dialog-actions">
+      <button type="button" id="target-cancel" data-i18n="cancel"></button>
+      <button type="button" class="danger" id="target-clear" data-i18n="clearTarget"></button>
+      <button type="button" class="primary" id="target-save" data-i18n="save"></button>
+    </div>
+  </form>
+</dialog>
+
+<template id="product-template">
+  <article class="card product">
+    <div class="product-row">
+      <div class="product-info">
+        <h2 class="product-title"></h2>
+        <a class="product-url" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <div class="product-price">
+        <span class="current-price"></span>
+        <span class="price-meta"></span>
+      </div>
+      <span class="status-badge"></span>
+      <div class="product-actions">
+        <button class="act-chart" data-i18n="history" data-i18n-title="historyTitle"></button>
+        <button class="act-target" data-i18n="target" data-i18n-title="targetBtnTitle"></button>
+        <button class="act-check" data-i18n="checkNow" data-i18n-title="checkNowTitle"></button>
+        <button class="act-hint hidden" data-i18n="teachSelector" data-i18n-title="teachSelectorTitle"></button>
+        <button class="act-pause"></button>
+        <button class="act-delete danger" data-i18n="deleteBtn" data-i18n-title="deleteTitle"></button>
+      </div>
+    </div>
+    <div class="chart-panel hidden">
+      <div class="chart-filters" role="group">
+        <button data-window="7d" data-i18n="days7"></button>
+        <button data-window="30d" class="selected" data-i18n="days30"></button>
+        <button data-window="90d" data-i18n="days90"></button>
+      </div>
+      <div class="chart-host"></div>
+      <details class="data-table">
+        <summary data-i18n="dataTable"></summary>
+        <table></table>
+      </details>
+    </div>
+  </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

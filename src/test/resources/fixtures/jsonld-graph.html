@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <title>Kablosuz Mouse</title>
+  <!-- product nested under @graph, @type array, offers array, TR-locale price -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[]}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type": "Organization", "name": "Örnek Mağaza"},
+      {
+        "@type": ["Product", "Thing"],
+        "name": "Kablosuz Mouse",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "1.299,00",
+            "priceCurrency": "TRY",
+            "availability": "http://schema.org/OutOfStock"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body><h1>Kablosuz Mouse</h1></body>
+</html>

@@ -1,0 +1,35 @@
+
+# docker compose -f docker-compose.yml -f docker-compose.scale.yml up --build
+# Runs the api and workers as separate processes from the same image.
+# RabbitMQ spreads the jobs, Redis keeps the workers from colliding.
+
+services:
+  app:
+    environment:
+      APP_ROLE: api
+
+  worker:
+    image: pricedip:latest
+    build: .
+    env_file: .env
+    environment:
+      APP_ROLE: worker
+      POSTGRES_HOST: postgres
+      RABBITMQ_HOST: rabbitmq
+      REDIS_HOST: redis
+    deploy:
+      replicas: 3
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped

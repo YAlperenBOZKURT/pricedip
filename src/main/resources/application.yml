@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: pricedip
+
+  # APP_ROLE selects what this process does: all (default) | api | worker.
+  # "all" is a profile group that activates both roles in one process.
+  profiles:
+    active: ${APP_ROLE:all}
+    group:
+      all: "api,worker"
+
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:pricedip}
+    username: ${POSTGRES_USER:pricedip}
+    password: ${POSTGRES_PASSWORD:pricedip}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate # schema is owned by Flyway, never by Hibernate
+    open-in-view: false
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:pricedip}
+    password: ${RABBITMQ_PASSWORD:pricedip}
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  health:
+    mail:
+      # never let optional notification credentials mark the whole app DOWN
+      enabled: false
+
+pricedip:
+  check-interval: ${CHECK_INTERVAL:PT5M}
+  real-low-window-days: ${REAL_LOW_WINDOW_DAYS:30}
+  real-low-min-history: ${REAL_LOW_MIN_HISTORY:P3D}
+  alert-cooldown: ${ALERT_COOLDOWN:PT24H}
+  domain-rate-limit-seconds: ${DOMAIN_RATE_LIMIT_SECONDS:10}
+  notifier: ${NOTIFIER:noop}
+  language: ${LANGUAGE:en}
+  notifications:
+    mail-to: ${MAIL_TO:}
+    discord-webhook-url: ${DISCORD_WEBHOOK_URL:}
+    telegram-bot-token: ${TELEGRAM_BOT_TOKEN:}
+    telegram-chat-id: ${TELEGRAM_CHAT_ID:}
